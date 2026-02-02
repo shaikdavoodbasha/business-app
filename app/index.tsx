@@ -1,4 +1,5 @@
 import Colors from "@/services/Colors";
+import { axiosClient } from "@/services/GlobalApi";
 import { useSSO, useUser } from "@clerk/clerk-expo";
 import * as AuthSession from "expo-auth-session";
 import { useNavigation, useRouter } from "expo-router";
@@ -37,6 +38,25 @@ export default function Index() {
       headerShown: false,
     });
   }, []);
+
+  useEffect(()=>{
+    user && CreateNewUser()
+
+  },[])
+  const CreateNewUser = async () => {
+    try {
+      const result = await axiosClient.post('/user-lists'),{
+        data:{
+          fullName:user?.fullName,
+          email:user?.primaryEmailAddress?.emailAddress
+        }
+
+      };
+    } catch (error) {
+      console.log(e);
+    }
+  };
+
   const onPress = useCallback(async () => {
     try {
       // Start the authentication process by calling `startSSOFlow()`
